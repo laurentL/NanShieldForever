@@ -1,0 +1,33 @@
+## Interface: 16001
+## Title: NanShield Forever
+## IconTexture: Interface\Icons\Spell_Holy_PowerWordShield
+## Notes: Unofficial Forever port of the nanShield WeakAura, without WeakAuras. Absorb tracker drawn like the nanShield WeakAura: a curved stack of chevrons to the right of your character. /nanshield or Options > AddOns for settings.
+## Notes-frFR: Portage non officiel pour Forever de la WeakAura nanShield, sans WeakAuras. Suivi du bouclier (absorption) dessiné comme la WeakAura nanShield : une pile courbe de chevrons à droite du personnage. /nanshield ou Options > AddOns pour les réglages.
+## Notes-deDE: Inoffizielle Forever-Portierung der WeakAura nanShield, ohne WeakAuras: gebogener Stapel von Winkeln rechts vom Charakter, der sich mit deinem Schild (Absorption) füllt. /nanshield oder Optionen > AddOns für die Einstellungen.
+## Notes-esES: Adaptación no oficial para Forever de la WeakAura nanShield, sin WeakAuras: una pila curva de cheurones a la derecha del personaje que se llena con tu escudo (absorción). /nanshield u Opciones > Accesorios para los ajustes.
+## Notes-esMX: Adaptación no oficial para Forever de la WeakAura nanShield, sin WeakAuras: una pila curva de cheurones a la derecha del personaje que se llena con tu escudo (absorción). /nanshield u Opciones > Accesorios para los ajustes.
+## Notes-itIT: Porting non ufficiale per Forever della WeakAura nanShield, senza WeakAuras: una pila curva di chevron a destra del personaggio che si riempie con il tuo scudo (assorbimento). /nanshield o Opzioni > AddOn per le impostazioni.
+## Notes-ptBR: Adaptação não oficial para Forever da WeakAura nanShield, sem WeakAuras: uma pilha curva de divisas à direita do personagem que se enche com o seu escudo (absorção). /nanshield ou Opções > AddOns para as configurações.
+## Notes-ruRU: Неофициальный порт WeakAura nanShield для Forever без WeakAuras: изогнутая стопка шевронов справа от персонажа, заполняющаяся вашим щитом (поглощением). Настройки: /nanshield или Настройки > Модификации.
+## Notes-koKR: WeakAura nanShield의 비공식 Forever 이식판(WeakAuras 불필요): 캐릭터 오른쪽에 휘어진 갈매기표 더미가 보호막(흡수량)만큼 채워집니다. 설정: /nanshield 또는 설정 > 애드온.
+## Notes-zhCN: WeakAura nanShield 的非官方 Forever 移植版，无需 WeakAuras：角色右侧的一列弧形箭头，随你的护盾（吸收）填充。设置：/nanshield 或 选项 > 插件。
+## Notes-zhTW: WeakAura nanShield 的非官方 Forever 移植版，無需 WeakAuras：角色右側的一列弧形箭頭，隨你的護盾（吸收）填充。設定：/nanshield 或 選項 > 插件。
+## Category: Combat
+## Category-frFR: Combat
+## Category-deDE: Kampf
+## Category-esES: Combate
+## Category-esMX: Combate
+## Category-itIT: Combattimento
+## Category-ptBR: Combate
+## Category-ruRU: Бой
+## Category-koKR: 전투
+## Category-zhCN: 战斗
+## Category-zhTW: 戰鬥
+## Author: llabatut
+## X-License: GPL-2.0
+## Version: 1.0.0
+## SavedVariablesPerCharacter: NanShieldForeverDB
+
+Locales.lua
+NanShieldForever.lua
+Options.lua

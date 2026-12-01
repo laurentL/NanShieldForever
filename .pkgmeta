@@ -1,0 +1,8 @@
+package-as: NanShieldForever
+
+ignore:
+  - tests
+  - tools
+  - .github
+  - media/logo.png
+  - media/curseforge-description.md
