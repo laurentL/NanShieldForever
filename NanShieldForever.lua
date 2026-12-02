@@ -360,6 +360,10 @@ holder:SetScript("OnDragStop", function(self)
     db.pos = { floor(cx * s - ux + 0.5), floor(cy * s - uy + 0.5) }
     ns.ApplyPosition()
 end)
+-- RegisterForDrag et les scripts de souris activent la souris du cadre : sans
+-- ça, le rectangle de l'arc avalerait les clics (caméra, ciblage) hors
+-- déplacement. Seul ns.SetMoving(true) la rallume.
+holder:EnableMouse(false)
 
 holder:SetScript("OnEvent", function(_, event, arg1)
     if event == "ADDON_LOADED" then

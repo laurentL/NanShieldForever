@@ -63,7 +63,16 @@ local frames, textures, fonts = {}, {}, {}
 local function frame(kind, name, parent)
     local f = region(kind)
     f.parent, f.scripts, f.events = parent, {}, {}
-    function f:SetScript(ev, fn) self.scripts[ev] = fn end
+    -- Comme dans WoW : un script de souris ou RegisterForDrag active la souris.
+    function f:SetScript(ev, fn)
+        self.scripts[ev] = fn
+        if fn and (ev:match("^OnMouse") or ev:match("^OnDrag") or ev == "OnEnter" or ev == "OnLeave" or ev == "OnClick") then
+            self.mouse = true
+        end
+    end
+    function f:RegisterForDrag(...) if ... then self.mouse = true end end
+    function f:EnableMouse(on) self.mouse = on and true or false end
+    function f:IsMouseEnabled() return self.mouse == true end
     function f:RegisterEvent(ev) self.events[ev] = true end
     function f:UnregisterEvent(ev) self.events[ev] = nil end
     function f:RegisterUnitEvent(ev, unit) assert(unit == "player"); self.events[ev] = true end
@@ -168,6 +177,16 @@ check(type(db) == "table", "SavedVariables initialisees")
 local N = 40   -- segments par defaut
 check(db.segments == N and db.curve == 15 and db.autoMax == true, "valeurs par defaut")
 check(holder.events.UNIT_ABSORB_AMOUNT_CHANGED, "evenement UNIT_ABSORB_AMOUNT_CHANGED")
+-- Hors déplacement, aucun cadre visible ne doit capter la souris (sinon la
+-- caméra ne tourne plus là où est l'arc).
+local function mouseCatchers()
+    local n = 0
+    for _, f in ipairs(frames) do
+        if f ~= UIParent and f.mouse and f:IsShown() then n = n + 1 end
+    end
+    return n
+end
+check(not holder:IsMouseEnabled() and mouseCatchers() == 0, "souris libre au chargement, " .. mouseCatchers())
 
 local textGate = ns.textGate
 local function visible()
@@ -255,6 +274,7 @@ check(lit() == expected(100, 1000), "fin du mode test")
 check(holder.strata == "MEDIUM", "strate normale apres le test")
 SlashCmdList.NANSHIELDFOREVER("move")
 check(holder.bg and holder.bg:IsShown(), "fond bleu en deplacement")
+check(holder:IsMouseEnabled(), "souris active en deplacement")
 check(ns.moveHint:IsShown() and ns.moveButton:IsShown(), "consigne et bouton Valider affiches")
 holder.scripts.OnDragStop(holder)
 check(db.pos and db.pos[1] == 100 and db.pos[2] == 100, "position sauvee apres glisser")
@@ -264,6 +284,7 @@ check(not ns.moveHint:IsShown() and not ns.moveButton:IsShown(), "consigne et bo
 SlashCmdList.NANSHIELDFOREVER("move")
 ns.moveButton.scripts.OnClick(ns.moveButton)
 check(not ns.IsMoving() and not ns.moveButton:IsShown(), "bouton Valider verrouille")
+check(mouseCatchers() == 0, "souris libre apres verrouillage, " .. mouseCatchers())
 SlashCmdList.NANSHIELDFOREVER("max")
 check(db.autoMax == true, "max sans nombre : retour en automatique")
 SlashCmdList.NANSHIELDFOREVER("reset")

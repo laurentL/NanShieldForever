@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.1
+- Fixed: the arc's area no longer blocks the mouse (camera turning, clicks) when it is not being moved.
+
 ## 1.0.0
 - First release: unofficial WoW Forever port of the nanShield Classic Era WeakAura, without WeakAuras.
 - Chevron arc that fills with your absorb shield, in combat too (secret values), with the value underneath.
